@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>myCPU-LA 项目完成汇报看板</title>
+  <link rel="stylesheet" href="styles.css?v=20260423-1" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <header class="hero">
+    <p class="eyebrow">myCPU-LA</p>
+    <h1>项目演示总览</h1>
+    <p class="sub">用于展示、回归核验与证据追溯，把运行链路、验证结果和可视化结论展出。</p>
+  </header>
+
+  <main class="container">
+    <section id="load-panel" class="panel upload">
+      <h2>加载汇报</h2>
+      <p>先运行 tests/scripts/export_webviz_report.ps1 生成 JSON，再在此处选择文件。</p>
+      <div class="upload-row">
+        <input id="report-file" type="file" accept="application/json,.json" />
+        <button id="load-sample" type="button">加载示例数据</button>
+        <button id="auto-demo" type="button" class="button-secondary">一键演示全部</button>
+      </div>
+      <p class="upload-hint">用于展示全部。</p>
+      <p id="status" class="status">等待加载报告...</p>
+    </section>
+
+    <section id="overview-panel" class="panel overview-panel">
+      <h2>完成概览</h2>
+      <div id="status-strip" class="status-strip"></div>
+      <div class="progress-shell">
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="progress-text" class="progress-text"></div>
+      </div>
+      <p id="overview-summary" class="overview-summary"></p>
+      <div id="overview-grid" class="overview-grid"></div>
+    </section>
+
+    <section id="flow-panel" class="panel flow-panel">
+      <h2>演示链路</h2>
+      <p class="flow-note">按实际执行顺序串起启动、调试、终端演示和导出步骤。</p>
+      <p id="flow-summary" class="flow-summary"></p>
+      <div id="flow-strip" class="flow-strip"></div>
+    </section>
+
+    <section id="output-panel" class="panel output-panel">
+      <h2>运行输出</h2>
+      <p class="output-note">直接展示程序运行日志、CPU 流水线轨迹和终端游戏画面。</p>
+      <div class="output-grid">
+        <section class="output-card">
+          <div class="output-title">程序运行输出</div>
+          <pre id="program-output" class="output-pre"></pre>
+        </section>
+        <section class="output-card">
+          <div class="output-title">CPU 流水线输出</div>
+          <div id="pipeline-output" class="trace-stack"></div>
+        </section>
+        <section class="output-card output-card-large">
+          <div class="output-title">游戏运行画面</div>
+          <div id="game-screen" class="game-player"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="live-panel" class="panel live-panel">
+      <h2>实时演示</h2>
+      <p id="live-banner" class="live-banner">未启用实时模式。</p>
+      <div id="timeline-list" class="timeline-list"></div>
+    </section>
+
+    <section id="result-panel" class="panel">
+      <h2>回归结论</h2>
+      <p id="result-summary" class="result-summary"></p>
+      <div id="gate-grid" class="gate-grid"></div>
+    </section>
+
+    <section id="metrics-panel" class="panel">
+      <h2>结果指标</h2>
+      <p id="metric-summary" class="metric-summary"></p>
+      <div id="metric-grid" class="metric-grid"></div>
+    </section>
+
+    <section id="evidence-panel" class="panel">
+      <h2>证据追溯</h2>
+      <p id="evidence-summary" class="evidence-summary"></p>
+      <div id="evidence-list" class="evidence-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>本页用于展示、回归核验与证据追溯。</span>
+  </footer>
+
+  <script src="sample-report.js?v=20260423-1"></script>
+  <script src="app.js?v=20260423-1"></script>
+</body>
+</html>

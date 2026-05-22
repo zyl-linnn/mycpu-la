@@ -1,0 +1,26 @@
+# Build
+build/
+build_*/
+Debug/
+Release/
+*.o
+*.obj
+*.exe
+*.out
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+tests/tmp/
+*.log
+
+# Webviz temp
+webviz/*.json
+!webviz/sample-report.json
